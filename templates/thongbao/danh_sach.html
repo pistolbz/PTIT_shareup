@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load giao_dien %}
+{% block tieu_de %}Thông báo{% endblock %}
+
+{% block noi_dung %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h4 mb-0">Thông báo</h1>
+      {% if so_thong_bao_chua_doc %}
+        <form method="post" action="{% url 'doc_het_thong_bao' %}">{% csrf_token %}
+          <button class="btn btn-light btn-sm"><i class="bi bi-check2-all"></i> Đánh dấu đã đọc hết</button>
+        </form>
+      {% endif %}
+    </div>
+
+    <div class="the">
+      <div class="list-group list-group-flush rounded-4">
+        {% for thong_bao in cac_thong_bao %}
+          <a href="{% url 'mo_thong_bao' thong_bao.pk %}" class="list-group-item list-group-item-action d-flex gap-3 py-3 {% if not thong_bao.da_doc %}chua-doc{% endif %}">
+            <span class="bieu-tuong-thong-bao loai-{{ thong_bao.loai }}"><i class="bi {{ thong_bao.bieu_tuong }}"></i></span>
+            <div class="flex-grow-1 min-w-0">
+              <div>{{ thong_bao.noi_dung }}</div>
+              <div class="small text-secondary">{% if thong_bao.nhom %}{{ thong_bao.nhom }} · {% endif %}{{ thong_bao.ngay_tao|thoi_gian_truoc }}</div>
+            </div>
+            {% if not thong_bao.da_doc %}<span class="cham-chua-doc"></span>{% endif %}
+          </a>
+        {% empty %}
+          <div class="text-center text-secondary py-5">
+            <i class="bi bi-bell-slash fs-1"></i>
+            <div>Chưa có thông báo nào.</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

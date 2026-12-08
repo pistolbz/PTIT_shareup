@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block tieu_de %}Đăng nhập{% endblock %}
+
+{% block noi_dung %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-4">
+    <div class="the p-4 mt-md-4">
+      <h1 class="h4 mb-1">Đăng nhập</h1>
+      <p class="text-secondary">Chào mừng bạn quay lại ShareUp.</p>
+      <form method="post">
+        {% csrf_token %}
+        {% include "_form.html" %}
+        <button class="btn btn-primary w-100">Đăng nhập</button>
+      </form>
+      <p class="small text-secondary mt-3 mb-0">
+        Nhập sai mật khẩu 5 lần liên tiếp, tài khoản sẽ bị khóa 15 phút.
+      </p>
+    </div>
+    <p class="text-center mt-3">Chưa có tài khoản? <a href="{% url 'dang_ky' %}">Đăng ký</a></p>
+  </div>
+</div>
+{% endblock %}

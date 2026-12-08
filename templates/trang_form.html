@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block tieu_de %}{{ tieu_de }}{% endblock %}
+
+{% block noi_dung %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-5">
+    {% if quay_lai %}
+      <a href="{{ quay_lai }}" class="link-quay-lai"><i class="bi bi-arrow-left"></i> Quay lại</a>
+    {% endif %}
+    <div class="the p-4 mt-2">
+      <h1 class="h4 mb-1">{{ tieu_de }}</h1>
+      <p class="text-secondary">{{ mo_ta }}</p>
+      <form method="post">
+        {% csrf_token %}
+        {% include "_form.html" %}
+        <button class="btn btn-primary w-100">{{ nut }}</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

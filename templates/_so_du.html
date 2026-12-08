@@ -1,0 +1,1 @@
+{% load giao_dien %}{% if so_du > 0 %}<span class="text-thu">được nhận {{ so_du|tien }}</span>{% elif so_du < 0 %}<span class="text-no">cần trả {{ so_du|tien }}</span>{% else %}<span class="text-secondary">đã cân bằng</span>{% endif %}

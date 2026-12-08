@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load giao_dien %}
+{% block tieu_de %}{{ nhom.ten }}{% endblock %}
+
+{% block noi_dung %}
+<div class="the p-3 p-md-4 mb-3">
+  <div class="d-flex justify-content-between align-items-start gap-2">
+    <div class="min-w-0">
+      <h1 class="h4 mb-1">{{ nhom.ten }}</h1>
+      <div class="text-secondary small">{{ nhom.mo_ta }}</div>
+    </div>
+    <div class="dropdown">
+      <button class="btn btn-light btn-sm" data-bs-toggle="dropdown" aria-label="Thêm"><i class="bi bi-three-dots"></i></button>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" href="{% url 'xuat_excel' nhom.pk %}"><i class="bi bi-file-earmark-excel me-2"></i>Xuất Excel</a></li>
+        <li><button class="dropdown-item" data-sao-chep="{{ link_moi }}"><i class="bi bi-link-45deg me-2"></i>Sao chép link mời</button></li>
+        {% if la_truong_nhom %}
+          <li><a class="dropdown-item" href="{% url 'them_thanh_vien' nhom.pk %}"><i class="bi bi-person-plus me-2"></i>Thêm thành viên</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mt-3">
+    <div>
+      <div class="small text-secondary">Số dư của bạn</div>
+      <div class="fs-4 fw-bold">{% include "_so_du.html" with so_du=so_du_cua_toi %}</div>
+    </div>
+    <div class="d-flex gap-2 align-items-center">
+      <button class="btn btn-light ma-nhom" data-sao-chep="{{ nhom.ma_nhom }}" title="Sao chép mã nhóm">
+        <span>{{ nhom.ma_nhom }}</span> <i class="bi bi-copy"></i>
+      </button>
+      <a href="{% url 'them_khoan_chi' nhom.pk %}" class="btn btn-primary d-none d-md-inline-block"><i class="bi bi-plus-lg"></i> Thêm khoản chi</a>
+    </div>
+  </div>
+</div>
+
+<ul class="nav nav-pills thanh-tab mb-3" role="tablist">
+  <li class="nav-item"><button class="nav-link {% if tab == 'khoan-chi' %}active{% endif %}" data-bs-toggle="pill" data-bs-target="#tab-khoan-chi" type="button">Khoản chi</button></li>
+  <li class="nav-item">
+    <button class="nav-link {% if tab == 'cong-no' %}active{% endif %}" data-bs-toggle="pill" data-bs-target="#tab-cong-no" type="button">
+      Công nợ {% if cho_toi_xac_nhan %}<span class="badge rounded-pill bg-danger">{{ cho_toi_xac_nhan|length }}</span>{% endif %}
+    </button>
+  </li>
+  <li class="nav-item"><button class="nav-link {% if tab == 'thong-ke' %}active{% endif %}" data-bs-toggle="pill" data-bs-target="#tab-thong-ke" type="button">Thống kê</button></li>
+  <li class="nav-item"><button class="nav-link {% if tab == 'thanh-vien' %}active{% endif %}" data-bs-toggle="pill" data-bs-target="#tab-thanh-vien" type="button">Thành viên<span class="d-none d-md-inline"> ({{ cac_thanh_vien|length }})</span></button></li>
+</ul>
+
+<div class="tab-content">
+  <div class="tab-pane fade {% if tab == 'khoan-chi' %}show active{% endif %}" id="tab-khoan-chi">{% include "nhom/_tab_khoan_chi.html" %}</div>
+  <div class="tab-pane fade {% if tab == 'cong-no' %}show active{% endif %}" id="tab-cong-no">{% include "nhom/_tab_cong_no.html" %}</div>
+  <div class="tab-pane fade {% if tab == 'thong-ke' %}show active{% endif %}" id="tab-thong-ke">{% include "nhom/_tab_thong_ke.html" %}</div>
+  <div class="tab-pane fade {% if tab == 'thanh-vien' %}show active{% endif %}" id="tab-thanh-vien">{% include "nhom/_tab_thanh_vien.html" %}</div>
+</div>
+
+<a href="{% url 'them_khoan_chi' nhom.pk %}" class="nut-noi d-md-none" aria-label="Thêm khoản chi"><i class="bi bi-plus-lg"></i></a>
+{% endblock %}

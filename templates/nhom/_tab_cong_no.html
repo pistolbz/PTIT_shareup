@@ -1,0 +1,108 @@
+{% load giao_dien %}
+
+{% if cho_toi_xac_nhan %}
+  <div class="the vien-canh-bao p-3 mb-3">
+    <h2 class="h6"><i class="bi bi-hourglass-split text-warning"></i> Chờ bạn xác nhận</h2>
+    {% for thanh_toan in cho_toi_xac_nhan %}
+      <div class="d-flex flex-wrap align-items-center gap-2 pt-2 mt-2 border-top">
+        <div class="flex-grow-1">
+          <b>{{ thanh_toan.nguoi_tra }}</b> báo đã trả bạn <b>{{ thanh_toan.so_tien|tien }}</b>
+          <div class="small text-secondary">{{ thanh_toan.ngay_tao|thoi_gian_truoc }}</div>
+        </div>
+        <form method="post" action="{% url 'xac_nhan_thanh_toan' nhom.pk thanh_toan.pk %}">{% csrf_token %}
+          <button class="btn btn-success btn-sm"><i class="bi bi-check2"></i> Đã nhận</button>
+        </form>
+        <form method="post" action="{% url 'tu_choi_thanh_toan' nhom.pk thanh_toan.pk %}">{% csrf_token %}
+          <button class="btn btn-outline-secondary btn-sm">Chưa nhận được</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<div class="the p-3 mb-3">
+  <h2 class="h6 mb-1">Gợi ý thanh toán</h2>
+  {% if cac_goi_y %}
+    <p class="small text-secondary mb-1">
+      <i class="bi bi-lightning-charge-fill text-warning"></i>
+      Chỉ cần <b>{{ cac_goi_y|length }}</b> lần chuyển khoản để cả nhóm hết nợ{% if so_lan_neu_tra_rieng > cac_goi_y|length %}, thay vì {{ so_lan_neu_tra_rieng }} lần nếu trả riêng từng khoản{% endif %}.
+    </p>
+    {% for goi_y in cac_goi_y %}
+      <div class="dong-goi-y">
+        <div class="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
+          {% include "_anh_dai_dien.html" with nguoi=goi_y.nguoi_tra %}
+          <i class="bi bi-arrow-right text-secondary"></i>
+          {% include "_anh_dai_dien.html" with nguoi=goi_y.nguoi_nhan %}
+          <div class="min-w-0">
+            <div class="text-truncate small">{{ goi_y.nguoi_tra }} trả {{ goi_y.nguoi_nhan }}</div>
+            <div class="fw-bold">{{ goi_y.so_tien|tien }}</div>
+          </div>
+        </div>
+
+        {% if goi_y.nguoi_tra.pk == user.pk %}
+          {% if goi_y.dang_cho_xac_nhan %}
+            <span class="badge rounded-pill text-bg-warning">Chờ xác nhận</span>
+          {% else %}
+            <a class="btn btn-primary btn-sm" href="{% url 'tra_tien' nhom.pk goi_y.nguoi_nhan.pk %}"><i class="bi bi-qr-code"></i> Trả ngay</a>
+          {% endif %}
+        {% elif goi_y.nguoi_nhan.pk == user.pk %}
+          {% if goi_y.dang_cho_xac_nhan %}
+            <span class="badge rounded-pill text-bg-warning">Chờ bạn xác nhận</span>
+          {% else %}
+            <form method="post" action="{% url 'nhac_no' nhom.pk goi_y.nguoi_tra.pk %}">{% csrf_token %}
+              <button class="btn btn-outline-primary btn-sm"><i class="bi bi-alarm"></i> Nhắc nợ</button>
+            </form>
+          {% endif %}
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="text-center py-3">
+      <i class="bi bi-check-circle-fill fs-2 text-thu"></i>
+      <div class="text-secondary">Cả nhóm đã cân bằng, không ai nợ ai.</div>
+    </div>
+  {% endif %}
+</div>
+
+<div class="the p-3 mb-3">
+  <h2 class="h6">Số dư từng người</h2>
+  <table class="table align-middle mb-0">
+    <thead>
+      <tr class="small text-secondary">
+        <th class="fw-normal">Thành viên</th>
+        <th class="fw-normal text-end d-none d-sm-table-cell">Đã chi</th>
+        <th class="fw-normal text-end d-none d-sm-table-cell">Phải chịu</th>
+        <th class="fw-normal text-end">Số dư</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for dong in bang_so_du %}
+        <tr>
+          <td><div class="d-flex align-items-center gap-2">{% include "_anh_dai_dien.html" with nguoi=dong.thanh_vien %} <span class="text-truncate">{{ dong.thanh_vien }}</span></div></td>
+          <td class="text-end d-none d-sm-table-cell">{{ dong.da_chi|tien }}</td>
+          <td class="text-end d-none d-sm-table-cell">{{ dong.phai_chiu|tien }}</td>
+          <td class="text-end fw-semibold {% if dong.so_du > 0 %}text-thu{% elif dong.so_du < 0 %}text-no{% endif %}">{{ dong.so_du|tien_co_dau }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="small text-secondary mt-2">Số dư dương: được nhận lại. Số dư âm: còn nợ.</div>
+</div>
+
+<div class="the p-3">
+  <h2 class="h6">Lịch sử thanh toán</h2>
+  {% for thanh_toan in lich_su_thanh_toan %}
+    <div class="d-flex align-items-center gap-2 py-2 {% if not forloop.first %}border-top{% endif %}">
+      <div class="flex-grow-1 min-w-0">
+        <div class="small text-truncate">{{ thanh_toan.nguoi_tra }} <i class="bi bi-arrow-right"></i> {{ thanh_toan.nguoi_nhan }}</div>
+        <div class="small text-secondary">{{ thanh_toan.ngay_tao|date:"H:i d/m/Y" }}</div>
+      </div>
+      <div class="text-end">
+        <div class="fw-semibold">{{ thanh_toan.so_tien|tien }}</div>
+        <span class="badge rounded-pill trang-thai-{{ thanh_toan.trang_thai }}">{{ thanh_toan.get_trang_thai_display }}</span>
+      </div>
+    </div>
+  {% empty %}
+    <p class="small text-secondary mb-0">Chưa có lần thanh toán nào.</p>
+  {% endfor %}
+</div>

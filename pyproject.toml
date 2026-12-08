@@ -1,0 +1,11 @@
+[project]
+name = "shareup"
+version = "1.0.0"
+description = "Website quản lý chi tiêu nhóm bằng Django"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=4.2,<5.0",
+    "openpyxl>=3.1",
+    "psycopg[binary]>=3.1",
+    "python-dotenv>=1.0",
+]

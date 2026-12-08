@@ -1,0 +1,38 @@
+{% load giao_dien %}
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="the p-3 h-100">
+      <div class="small text-secondary">Tổng chi tiêu của nhóm</div>
+      <div class="fs-4 fw-bold mb-3">{{ tong_chi_tieu|tien }}</div>
+      <h2 class="h6">Theo danh mục</h2>
+      {% for dong in thong_ke %}
+        <div class="mb-3">
+          <div class="d-flex justify-content-between small mb-1">
+            <span>{{ dong.bieu_tuong }} {{ dong.ten }}</span>
+            <span class="text-secondary">{{ dong.so_tien|tien }} · {{ dong.phan_tram }}%</span>
+          </div>
+          <div class="progress" style="height: 8px"><div class="progress-bar" style="width: {{ dong.phan_tram }}%"></div></div>
+        </div>
+      {% empty %}
+        <p class="small text-secondary mb-0">Chưa có khoản chi nào.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="the p-3 h-100">
+      <h2 class="h6">Ai đã trả nhiều nhất</h2>
+      {% for dong in bang_so_du|dictsortreversed:"da_chi" %}
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center small mb-1">
+            <span class="d-flex align-items-center gap-2">{% include "_anh_dai_dien.html" with nguoi=dong.thanh_vien %} {{ dong.thanh_vien }}</span>
+            <span class="text-secondary">{{ dong.da_chi|tien }}</span>
+          </div>
+          <div class="progress" style="height: 8px">
+            <div class="progress-bar" style="width: {% if tong_chi_tieu %}{% widthratio dong.da_chi tong_chi_tieu 100 %}{% else %}0{% endif %}%"></div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

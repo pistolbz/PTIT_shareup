@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block tieu_de %}Đăng ký{% endblock %}
+
+{% block noi_dung %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-5">
+    <div class="the p-4 mt-md-4">
+      <h1 class="h4 mb-1">Tạo tài khoản</h1>
+      <p class="text-secondary">Chỉ mất 30 giây để bắt đầu chia tiền cùng nhóm.</p>
+      <form method="post">
+        {% csrf_token %}
+        {% include "_form.html" %}
+        <button class="btn btn-primary w-100">Đăng ký</button>
+      </form>
+    </div>
+    <p class="text-center mt-3">Đã có tài khoản? <a href="{% url 'dang_nhap' %}">Đăng nhập</a></p>
+  </div>
+</div>
+{% endblock %}

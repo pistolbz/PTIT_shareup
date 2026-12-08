@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block noi_dung %}
+<section class="hero p-4 p-md-5 mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="badge rounded-pill bg-white text-dark mb-3">Miễn phí · Không quảng cáo · Không giới hạn khoản chi</span>
+      <h1 class="display-6 fw-bold">Chia tiền nhóm rõ ràng, hết cảnh "ai nợ ai bao nhiêu"</h1>
+      <p class="lead opacity-75 mb-4">Ghi lại khoản chi chung, ShareUp tự chia tiền, gộp nợ cho ít lần chuyển khoản nhất và tạo sẵn mã VietQR để trả trong vài giây.</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-light btn-lg fw-semibold" href="{% url 'dang_ky' %}">Tạo tài khoản</a>
+        <a class="btn btn-outline-light btn-lg" href="{% url 'dang_nhap' %}">Đăng nhập</a>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="the p-3 text-body">
+        <div class="small text-secondary mb-2">Phòng trọ 302 · Gợi ý thanh toán</div>
+        <div class="d-flex justify-content-between py-2 border-bottom"><span>Chi → An</span><b>420.000 đ</b></div>
+        <div class="d-flex justify-content-between py-2 border-bottom"><span>Dũng → An</span><b>310.000 đ</b></div>
+        <div class="d-flex justify-content-between py-2"><span>Dũng → Bình</span><b>95.000 đ</b></div>
+        <div class="small text-thu mt-2"><i class="bi bi-lightning-charge-fill"></i> 3 lần chuyển thay vì 11 lần nếu trả riêng từng khoản</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<h2 class="h5 mb-3">Điểm khác biệt của ShareUp</h2>
+<div class="row g-3 tinh-nang">
+  <div class="col-md-6 col-lg-4"><div class="the p-3 h-100">
+    <i class="bi bi-qr-code"></i>
+    <h3 class="h6 mt-2">Trả nợ bằng VietQR</h3>
+    <p class="small text-secondary mb-0">Mã QR điền sẵn số tiền và nội dung, quét bằng app ngân hàng nào cũng được.</p>
+  </div></div>
+  <div class="col-md-6 col-lg-4"><div class="the p-3 h-100">
+    <i class="bi bi-shuffle"></i>
+    <h3 class="h6 mt-2">Gộp nợ thông minh</h3>
+    <p class="small text-secondary mb-0">Tự tính ai trả cho ai để cả nhóm hết nợ với số lần chuyển khoản ít nhất.</p>
+  </div></div>
+  <div class="col-md-6 col-lg-4"><div class="the p-3 h-100">
+    <i class="bi bi-patch-check"></i>
+    <h3 class="h6 mt-2">Xác nhận hai chiều</h3>
+    <p class="small text-secondary mb-0">Người trả báo "đã chuyển", người nhận xác nhận thì nợ mới được trừ. Không còn cãi nhau "chuyển rồi mà".</p>
+  </div></div>
+  <div class="col-md-6 col-lg-4"><div class="the p-3 h-100">
+    <i class="bi bi-keyboard"></i>
+    <h3 class="h6 mt-2">Gõ tiền kiểu Việt</h3>
+    <p class="small text-secondary mb-0">Gõ <code>50k</code>, <code>1tr5</code> hay <code>1.200.000</code> đều hiểu. Chia đều, theo số tiền hoặc theo phần (suất).</p>
+  </div></div>
+  <div class="col-md-6 col-lg-4"><div class="the p-3 h-100">
+    <i class="bi bi-bell"></i>
+    <h3 class="h6 mt-2">Thông báo và nhắc nợ</h3>
+    <p class="small text-secondary mb-0">Báo ngay khi có khoản chi hay thanh toán mới. Nhắc nợ một chạm, mở thẳng mã QR.</p>
+  </div></div>
+  <div class="col-md-6 col-lg-4"><div class="the p-3 h-100">
+    <i class="bi bi-file-earmark-excel"></i>
+    <h3 class="h6 mt-2">Thống kê và xuất Excel</h3>
+    <p class="small text-secondary mb-0">Xem nhóm tiêu nhiều nhất vào đâu, ai chi nhiều nhất, tải file Excel để lưu trữ.</p>
+  </div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% load giao_dien %}
+<div class="mb-3">
+  <label class="form-label" for="{{ truong.id_for_label }}">{{ truong.label }}</label>
+  {{ truong|kieu_bootstrap }}
+  {% for loi in truong.errors %}<div class="invalid-feedback d-block">{{ loi }}</div>{% endfor %}
+  {% if truong.help_text %}<div class="form-text">{{ truong.help_text|safe }}</div>{% endif %}
+</div>

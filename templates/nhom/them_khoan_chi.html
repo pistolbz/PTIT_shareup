@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static giao_dien %}
+{% block tieu_de %}Thêm khoản chi{% endblock %}
+
+{% block noi_dung %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <a href="{{ nhom.get_absolute_url }}" class="link-quay-lai"><i class="bi bi-arrow-left"></i> {{ nhom.ten }}</a>
+
+    <form method="post" id="form-khoan-chi" class="the p-3 p-md-4 mt-2">
+      {% csrf_token %}
+      <h1 class="h4 mb-3">Thêm khoản chi</h1>
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger py-2">{% for loi in form.non_field_errors %}<div>{{ loi }}</div>{% endfor %}</div>
+      {% endif %}
+
+      <div class="row gx-3">
+        <div class="col-12">{% include "_truong.html" with truong=form.ten %}</div>
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.tong_tien.id_for_label }}">{{ form.tong_tien.label }}</label>
+            {{ form.tong_tien|kieu_bootstrap }}
+            {% for loi in form.tong_tien.errors %}<div class="invalid-feedback d-block">{{ loi }}</div>{% endfor %}
+            <div class="form-text"><b id="xem-truoc-tong" class="text-primary"></b> {{ form.tong_tien.help_text }}</div>
+          </div>
+        </div>
+        <div class="col-md-6">{% include "_truong.html" with truong=form.nguoi_tra %}</div>
+        <div class="col-6">{% include "_truong.html" with truong=form.ngay_chi %}</div>
+        <div class="col-6">{% include "_truong.html" with truong=form.danh_muc %}</div>
+      </div>
+
+      <label class="form-label">Cách chia</label>
+      <div class="btn-group w-100" role="group">
+        {% for lua_chon in form.kieu_chia %}
+          {{ lua_chon.tag }}
+          <label class="btn btn-outline-primary" for="{{ lua_chon.id_for_label }}">{{ lua_chon.choice_label }}</label>
+        {% endfor %}
+      </div>
+      <div id="giai-thich-cach-chia" class="form-text mb-3"></div>
+
+      <label class="form-label">Chia cho</label>
+      <div class="list-group">
+        {% for thanh_vien, o_chon, o_gia_tri in form.cac_dong_chia %}
+          <div class="list-group-item dong-chia d-flex align-items-center gap-2">
+            {{ o_chon|kieu_bootstrap }}
+            <label for="{{ o_chon.id_for_label }}" class="d-flex align-items-center gap-2 flex-grow-1 min-w-0 mb-0">
+              {% include "_anh_dai_dien.html" with nguoi=thanh_vien %}
+              <span class="min-w-0">
+                <span class="d-block text-truncate">{{ thanh_vien }}</span>
+                <span class="xem-truoc-phan small text-secondary"></span>
+              </span>
+            </label>
+            <div class="o-nhap-chia">{{ o_gia_tri|kieu_bootstrap }}</div>
+          </div>
+        {% endfor %}
+      </div>
+      <div id="tong-ket-chia" class="small mt-2"></div>
+
+      <button class="btn btn-primary btn-lg w-100 mt-4">Lưu khoản chi</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block script %}<script src="{% static 'js/khoan_chi.js' %}"></script>{% endblock %}

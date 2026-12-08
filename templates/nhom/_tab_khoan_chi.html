@@ -1,0 +1,31 @@
+{% load giao_dien %}
+{% if cac_khoan_chi %}
+  <div class="the">
+    <div class="list-group list-group-flush rounded-4">
+      {% for khoan in cac_khoan_chi %}
+        <a href="{% url 'chi_tiet_khoan_chi' nhom.pk khoan.pk %}" class="list-group-item list-group-item-action dong-khoan-chi py-3">
+          <span class="bieu-tuong-danh-muc">{{ khoan.bieu_tuong }}</span>
+          <div class="flex-grow-1 min-w-0">
+            <div class="fw-semibold text-truncate">{{ khoan.ten }}</div>
+            <div class="small text-secondary">{{ khoan.nguoi_tra }} trả {{ khoan.tong_tien|tien }} · {{ khoan.ngay_chi|date:"d/m/Y" }}</div>
+          </div>
+          <div class="text-end small flex-shrink-0">
+            {% if khoan.nguoi_tra_id == user.pk %}
+              <div class="text-secondary">bạn đã trả</div><div class="fw-semibold text-thu">{{ khoan.tong_tien|tien }}</div>
+            {% elif khoan.phan_cua_toi %}
+              <div class="text-secondary">phần của bạn</div><div class="fw-semibold text-no">{{ khoan.phan_cua_toi|tien }}</div>
+            {% else %}
+              <div class="text-secondary">không tham gia</div>
+            {% endif %}
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+{% else %}
+  <div class="the p-5 text-center">
+    <div class="fs-1">🧾</div>
+    <p class="mb-3">Nhóm chưa có khoản chi nào.</p>
+    <a href="{% url 'them_khoan_chi' nhom.pk %}" class="btn btn-primary">Thêm khoản chi đầu tiên</a>
+  </div>
+{% endif %}

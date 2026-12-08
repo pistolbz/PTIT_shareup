@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load giao_dien %}
+{% block tieu_de %}Nhóm của tôi{% endblock %}
+
+{% block noi_dung %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Xin chào, {{ user }} 👋</h1>
+  <div class="d-none d-md-flex gap-2">
+    <a class="btn btn-light" href="{% url 'tham_gia_nhom' %}"><i class="bi bi-box-arrow-in-right"></i> Tham gia nhóm</a>
+    <a class="btn btn-primary" href="{% url 'tao_nhom' %}"><i class="bi bi-plus-lg"></i> Tạo nhóm</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6">
+    <div class="the p-3">
+      <div class="small text-secondary">Tổng được nhận</div>
+      <div class="fs-5 fw-bold text-thu">{{ tong_duoc_nhan|tien }}</div>
+    </div>
+  </div>
+  <div class="col-6">
+    <div class="the p-3">
+      <div class="small text-secondary">Tổng cần trả</div>
+      <div class="fs-5 fw-bold text-no">{{ tong_can_tra|tien }}</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="h6 text-secondary mb-2">Nhóm của bạn ({{ cac_nhom|length }})</h2>
+{% if cac_nhom %}
+  <div class="row g-3">
+    {% for nhom in cac_nhom %}
+      <div class="col-md-6 col-lg-4">
+        <a href="{{ nhom.get_absolute_url }}" class="the the-nhom d-block p-3 h-100 text-body text-decoration-none">
+          <div class="d-flex justify-content-between gap-2">
+            <div class="fw-semibold">{{ nhom.ten }}</div>
+            {% if nhom.truong_nhom_id == user.pk %}
+              <span class="badge rounded-pill text-bg-warning align-self-start"><i class="bi bi-star-fill"></i> Trưởng nhóm</span>
+            {% endif %}
+          </div>
+          <div class="small text-secondary mb-3 text-truncate">{{ nhom.mo_ta|default:"Chưa có mô tả" }}</div>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="chong-anh">
+              {% for tv in nhom.cac_thanh_vien|slice:":5" %}{% include "_anh_dai_dien.html" with nguoi=tv %}{% endfor %}
+            </div>
+            <div class="small fw-semibold">{% include "_so_du.html" with so_du=nhom.so_du_cua_toi %}</div>
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="the p-5 text-center">
+    <i class="bi bi-people fs-1 text-secondary"></i>
+    <p class="mt-2 mb-3">Bạn chưa ở trong nhóm nào.</p>
+    <a class="btn btn-primary" href="{% url 'tao_nhom' %}">Tạo nhóm đầu tiên</a>
+    <a class="btn btn-light" href="{% url 'tham_gia_nhom' %}">Nhập mã nhóm</a>
+  </div>
+{% endif %}
+
+<a href="{% url 'tao_nhom' %}" class="nut-noi d-md-none" aria-label="Tạo nhóm"><i class="bi bi-plus-lg"></i></a>
+{% endblock %}

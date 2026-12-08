@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load giao_dien %}
+{% block tieu_de %}Trả tiền{% endblock %}
+
+{% block noi_dung %}
+{% with nguoi_nhan=goi_y.nguoi_nhan %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-5">
+    <a href="{{ nhom.get_absolute_url }}?tab=cong-no" class="link-quay-lai"><i class="bi bi-arrow-left"></i> {{ nhom.ten }}</a>
+
+    <div class="the p-4 mt-2 text-center">
+      <div class="text-secondary">Bạn cần trả</div>
+      <div class="d-flex justify-content-center align-items-center gap-2 my-2">
+        {% include "_anh_dai_dien.html" with nguoi=nguoi_nhan %}
+        <span class="h5 mb-0">{{ nguoi_nhan }}</span>
+      </div>
+      <div class="display-6 fw-bold text-primary">{{ goi_y.so_tien|tien }}</div>
+
+      {% if goi_y.dang_cho_xac_nhan %}
+        <div class="alert alert-warning mt-3 mb-0">Bạn đã báo trả khoản này, đang chờ {{ nguoi_nhan }} xác nhận.</div>
+      {% endif %}
+
+      {% if link_qr %}
+        <img src="{{ link_qr }}" alt="Mã VietQR chuyển khoản cho {{ nguoi_nhan }}" class="anh-qr my-3">
+        <p class="small text-secondary d-md-none">Trên điện thoại: nhấn giữ ảnh để lưu, mở app ngân hàng, chọn Quét QR rồi chọn ảnh vừa lưu.</p>
+        <ul class="list-group text-start mb-3">
+          <li class="list-group-item d-flex justify-content-between gap-2">
+            <span class="text-secondary text-nowrap">Ngân hàng</span><b>{{ nguoi_nhan.get_ma_ngan_hang_display }}</b>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+            <span class="text-secondary text-nowrap">Số tài khoản</span>
+            <span><b>{{ nguoi_nhan.so_tai_khoan }}</b>
+              <button class="btn btn-sm btn-link p-0 ms-1" data-sao-chep="{{ nguoi_nhan.so_tai_khoan }}" aria-label="Sao chép số tài khoản"><i class="bi bi-copy"></i></button></span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between gap-2">
+            <span class="text-secondary text-nowrap">Chủ tài khoản</span><b class="text-end">{{ nguoi_nhan.ten_chu_tai_khoan|default:"—" }}</b>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+            <span class="text-secondary text-nowrap">Nội dung</span>
+            <span class="text-end"><b>{{ noi_dung }}</b>
+              <button class="btn btn-sm btn-link p-0 ms-1" data-sao-chep="{{ noi_dung }}" aria-label="Sao chép nội dung"><i class="bi bi-copy"></i></button></span>
+          </li>
+        </ul>
+      {% else %}
+        <div class="alert alert-info text-start my-3">
+          {{ nguoi_nhan }} chưa thêm tài khoản ngân hàng nên chưa có mã QR. Bạn có thể trả tiền mặt rồi bấm nút bên dưới.
+        </div>
+      {% endif %}
+
+      {% if not goi_y.dang_cho_xac_nhan %}
+        <form method="post">
+          {% csrf_token %}
+          <button class="btn btn-primary btn-lg w-100"><i class="bi bi-check2-circle"></i> Tôi đã trả</button>
+        </form>
+        <div class="small text-secondary mt-2">{{ nguoi_nhan }} sẽ nhận được thông báo để xác nhận. Nợ được trừ sau khi xác nhận.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endwith %}
+{% endblock %}

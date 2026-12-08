@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block tieu_de %}Không có quyền{% endblock %}
+
+{% block noi_dung %}
+<div class="the p-5 text-center mx-auto" style="max-width: 480px">
+  <i class="bi bi-shield-lock fs-1 text-secondary"></i>
+  <h1 class="h4 mt-2">Bạn không có quyền vào trang này</h1>
+  <p class="text-secondary">{{ exception|default:"Trang này chỉ dành cho thành viên hoặc trưởng nhóm." }}</p>
+  <a href="{% url 'trang_chu' %}" class="btn btn-primary">Về trang chủ</a>
+</div>
+{% endblock %}
